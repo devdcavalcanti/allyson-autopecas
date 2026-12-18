@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allyson Parceiros — protótipo B2B</title>
+<meta name="claude:search" content="Protótipo navegável de um portal de atacado B2B para uma loja de autopeças: oficinas parceiras entram, veem preço de parceiro, montam pedido e acompanham status; o dono aprova parceiros, muda preços e estoque e avança pedidos. Visual escuro com laranja e azul royal, estilo painel de e-commerce automotivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#161a22;--line:#262c38;--ink:#f2f4f8;--mute:#9aa3b5;--or:#ff7a00;--bl:#1e4fd8;--ok:#2fbf71;--bad:#ff4d4d}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f4f7;--panel:#fff;--line:#dde1e8;--ink:#11141a;--mute:#5b6476}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(120deg,var(--bl) 0%,#0e2a7a 55%,#0d0f14 100%);border-bottom:4px solid var(--or)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;gap:12px;align-items:center;color:#fff}
+.brand b{font:800 26px/1 "Barlow Condensed";letter-spacing:.5px}
+.brand small{display:block;color:#ffd2a6;font-size:13px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--or);display:grid;place-items:center}
+.switch{display:flex;background:rgba(0,0,0,.35);border-radius:12px;padding:4px;gap:4px}
+.switch button{background:transparent;color:#dfe6ff}
+.switch button[aria-pressed=true]{background:var(--or);color:#111}
+.note{font-size:13px;color:var(--mute);padding:8px 0 0}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div>
+      <div><b>ALLYSON PARCEIROS</b><small>Atacado para oficinas · Arcoverde/PE</small></div>
+    </div>
+    <div class="switch" role="group" aria-label="Ver como">
+      <button id="v-parceiro" aria-pressed="true">Oficina parceira</button>
+      <button id="v-painel" aria-pressed="false">Painel do Kiko</button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><p class="note"><a href="index.html" style="color:var(--or);font-weight:700">← Voltar ao site</a> · Protótipo com dados fictícios — nada aqui é enviado ou salvo em servidor.</p></div>
+
+<style>
+main{padding:12px 0 48px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hello{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.hello h1{font-size:40px}
+.tier{display:inline-flex;gap:6px;align-items:center;background:#c0c7d6;color:#111;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px}
+.credit{min-width:260px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--or)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters input,.filters select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;flex:1 1 180px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.prod{display:flex;flex-direction:column;gap:8px}
+.prod .ic{height:84px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#24304d,#11151e);display:grid;place-items:center}
+.prod h3{font-size:22px}
+.prod .fit{color:var(--mute);font-size:14px}
+.price{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.price b{font:700 26px/1 "Barlow Condensed";color:var(--or)}
+.price s{color:var(--mute);font-size:14px}
+.stock{font-size:13px;font-weight:600}
+.btn-or{background:var(--or);color:#111}
+.btn-bl{background:var(--bl);color:#fff}
+.btn-gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.promo{background:var(--bl);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;align-self:flex-start}
+.cart li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cart ul{list-style:none;margin:10px 0;padding:0}
+.qty{display:flex;gap:6px;align-items:center}
+.qty button{min-height:36px;min-width:36px;padding:0}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:10px 0}
+.msg{border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:14px}
+.msg.ok{background:rgba(47,191,113,.15);color:var(--ok)}
+.msg.bad{background:rgba(255,77,77,.15);color:var(--bad)}
+.steps{display:flex;gap:4px;margin:8px 0}
+.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--or)}
+.order{padding:12px 0;border-bottom:1px solid var(--line)}
+.order .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.muted{color:var(--mute);font-size:14px}
+h2{font-size:28px;margin-bottom:6px}
+.sec{margin-top:24px}
+</style>
+<main class="wrap">
+
+<section id="parceiro">
+  <div class="hello">
+    <div>
+      <p class="muted" style="margin:0">Logado como Oficina do Zé · CNPJ 12.345.678/0001-90</p>
+      <h1>Olá, Zé! Peças com preço de parceiro.</h1>
+      <span class="tier" id="tier"></span>
+    </div>
+    <div class="card credit">
+      <div class="row muted">Limite de crédito</div>
+      <div class="bar"><i id="credit-bar"></i></div>
+      <div id="credit-txt"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Buscar peça ou código (ex.: pastilha, BT-60)" aria-label="Buscar peça">
+        <select id="car" aria-label="Filtrar por carro"></select>
+      </div>
+      <div class="prods" id="prods"></div>
+    </div>
+    <aside>
+      <div class="card cart">
+        <h2>Pedido</h2>
+        <ul id="cart"></ul>
+        <div class="tot"><span>Total parceiro</span><span id="total">R$ 0,00</span></div>
+        <select id="entrega" aria-label="Entrega ou retirada" style="width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px">
+          <option value="entrega">Entregar na oficina</option>
+          <option value="retirada">Retirar na loja</option>
+        </select>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn-or" id="send" style="flex:1">Enviar pedido</button>
+          <button class="btn-gh" id="repeat">Repetir último</button>
+        </div>
+        <div id="cart-msg"></div>
+      </div>
+      <div class="card sec">
+        <h2>Meus pedidos</h2>
+        <div id="my-orders"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:6px 0 20px}
+.kpi b{display:block;font:800 40px/1 "Barlow Condensed";color:var(--or)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{color:var(--mute);font-weight:600;font-size:14px}
+.tbl input{width:110px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.pill{border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;display:inline-block}
+.p0{background:#3a2a14;color:#ffb366}.p1{background:#14284f;color:#9cb8ff}.p2{background:#183a2a;color:#7fe0a9}.p3{background:#2b2f38;color:#c3c9d6}
+:root[data-theme=light] .p0{background:#ffe6cc;color:#7a3a00}:root[data-theme=light] .p1{background:#dbe6ff;color:#12307e}:root[data-theme=light] .p2{background:#d5f3e2;color:#0e5a32}:root[data-theme=light] .p3{background:#e6e8ee;color:#333}
+.adm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="painel" hidden>
+  <h1 style="font-size:40px">Painel do Kiko</h1>
+  <p class="muted">Tudo o que as oficinas veem sai daqui: preços, estoque, parceiros e pedidos.</p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="adm">
+    <div class="card">
+      <h2>Pedidos de oficinas</h2>
+      <div id="adm-orders"></div>
+    </div>
+    <div class="card">
+      <h2>Parceiros</h2>
+      <div id="partners"></div>
+    </div>
+  </div>
+
+  <div class="card sec">
+    <h2>Peças, preço e estoque</h2>
+    <p class="muted">O preço de parceiro é calculado a partir do preço de balcão menos o desconto do nível de cada oficina.</p>
+    <div class="scroll">
+      <table class="tbl stack" id="adm-prods">
+        <thead><tr><th>Peça</th><th>Balcão (R$)</th><th>Estoque</th><th>Promo parceiro</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const tiers={Bronze:.05,Prata:.10,Ouro:.15};
+const S={
+  view:'parceiro',me:'p1',q:'',car:'',cart:{},msg:null,
+  prods:[
+    {id:'BT-60',n:'Bateria 60Ah',f:'Gol, Onix, HB20, Argo',car:'todos',p:489,s:6,promo:false,ic:'bat'},
+    {id:'PF-112',n:'Pastilha de freio dianteira',f:'Gol G5/G6, Fox, Voyage',car:'Volkswagen',p:118,s:24,promo:true,ic:'disc'},
+    {id:'DF-280',n:'Disco de freio ventilado (par)',f:'Onix, Prisma, Cobalt',car:'Chevrolet',p:356,s:8,promo:false,ic:'disc'},
+    {id:'AM-41',n:'Amortecedor dianteiro',f:'HB20 2013–2019',car:'Hyundai',p:298,s:2,promo:false,ic:'shock'},
+    {id:'FO-07',n:'Filtro de óleo',f:'Uno, Palio, Strada, Argo',car:'Fiat',p:29,s:80,promo:true,ic:'filter'},
+    {id:'CD-95',n:'Correia dentada + tensor',f:'Gol 1.0/1.6, Fox',car:'Volkswagen',p:219,s:5,promo:false,ic:'belt'},
+    {id:'VE-04',n:'Vela de ignição (jogo 4)',f:'Onix, Prisma, Spin',car:'Chevrolet',p:96,s:30,promo:false,ic:'filter'},
+    {id:'KE-33',n:'Kit embreagem',f:'Uno, Palio, Siena',car:'Fiat',p:640,s:3,promo:false,ic:'disc'}
+  ],
+  partners:[
+    {id:'p1',n:'Oficina do Zé',t:'Prata',lim:3000,used:1240,ok:true},
+    {id:'p2',n:'Auto Center Sertão',t:'Ouro',lim:8000,used:5100,ok:true},
+    {id:'p3',n:'Mecânica Irmãos Lima',t:'Bronze',lim:1500,used:300,ok:true},
+    {id:'p4',n:'Retífica Pajeú',t:'Bronze',lim:0,used:0,ok:false}
+  ],
+  orders:[
+    {id:1041,pid:'p2',items:[['FO-07',20],['VE-04',4]],tot:0,st:1,ent:'entrega'},
+    {id:1040,pid:'p1',items:[['PF-112',4],['FO-07',6]],tot:0,st:3,ent:'retirada'},
+    {id:1042,pid:'p3',items:[['BT-60',1]],tot:0,st:0,ent:'entrega'}
+  ],
+  next:1043
+};
+const ST=['Recebido','Separado','Saiu p/ entrega','Entregue'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const P=id=>S.prods.find(p=>p.id===id);
+const partner=id=>S.partners.find(p=>p.id===id);
+// regra de negócio: preço sempre calculado aqui (no sistema real, no servidor)
+const price=(prod,pid)=>{const d=tiers[partner(pid).t]+(prod.promo?.05:0);return Math.round(prod.p*(1-d)*100)/100};
+const total=(items,pid)=>items.reduce((a,[id,q])=>a+price(P(id),pid)*q,0);
+S.orders.forEach(o=>o.tot=total(o.items,o.pid));
+
+const icons={
+  bat:'<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V6M16 8V6M8 13h3M14.5 11.5v3M13 13h3"/>',
+  disc:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.5v1.5M12 17v1.5M5.5 12H7M17 12h1.5"/>',
+  shock:'<path d="M12 3v4M12 17v4M9 7h6v10H9z"/><path d="M9 10h6M9 13h6"/>',
+  filter:'<rect x="7" y="5" width="10" height="15" rx="3"/><path d="M7 9h10M10 5V3h4v2"/>',
+  belt:'<circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M7 8.5h10M7 15.5h10"/>'
+};
+const ic=k=>`<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="1.6" stroke-linecap="round">${icons[k]}</svg>`;
+
+function renderParceiro(){
+  const me=partner(S.me),free=me.lim-me.used;
+  $('tier').textContent=`Nível ${me.t} · ${tiers[me.t]*100}% de desconto`;
+  $('credit-bar').style.width=Math.min(100,me.used/me.lim*100)+'%';
+  $('credit-txt').innerHTML=`<b>${brl(free)}</b> <span class="muted">disponíveis de ${brl(me.lim)}</span>`;
+  const q=S.q.toLowerCase();
+  const list=S.prods.filter(p=>(!S.car||p.car===S.car||p.car==='todos')&&(!q||(p.n+p.id+p.f).toLowerCase().includes(q)));
+  $('prods').innerHTML=list.map(p=>`<article class="card prod">
+    <div class="ic">${ic(p.ic)}</div>
+    ${p.promo?'<span class="promo">Promo parceiro −5%</span>':''}
+    <h3>${esc(p.n)}</h3>
+    <div class="fit">${esc(p.id)} · ${esc(p.f)}</div>
+    <div class="price"><b>${brl(price(p,S.me))}</b><s>balcão ${brl(p.p)}</s></div>
+    <div class="stock" style="color:${p.s>5?'var(--ok)':p.s>0?'var(--or)':'var(--bad)'}">${p.s>0?p.s+' em estoque':'Sem estoque'}</div>
+    <button class="btn-bl" data-add="${esc(p.id)}" ${p.s?'':'disabled'}>Adicionar</button>
+  </article>`).join('')||'<p class="muted">Nenhuma peça encontrada.</p>';
+  const items=Object.entries(S.cart);
+  $('cart').innerHTML=items.length?items.map(([id,q])=>`<li><span>${esc(P(id).n)}<br><span class="muted">${brl(price(P(id),S.me))} cada</span></span>
+    <span class="qty"><button class="btn-gh" data-dec="${esc(id)}" aria-label="Menos">−</button><b>${q}</b><button class="btn-gh" data-inc="${esc(id)}" aria-label="Mais">+</button></span></li>`).join(''):'<li class="muted">Carrinho vazio. Adicione peças ao lado.</li>';
+  $('total').textContent=brl(total(items,S.me));
+  $('cart-msg').innerHTML=S.msg?`<div class="msg ${S.msg[0]}">${esc(S.msg[1])}</div>`:'';
+  const mine=S.orders.filter(o=>o.pid===S.me).sort((a,b)=>b.id-a.id);
+  $('my-orders').innerHTML=mine.map(o=>`<div class="order"><div class="row"><b>#${o.id}</b><span>${brl(o.tot)}</span></div>
+    <div class="steps">${ST.map((_,i)=>`<span class="${i<=o.st?'on':''}"></span>`).join('')}</div>
+    <div class="muted">${ST[o.st]} · ${o.ent==='entrega'?'Entrega':'Retirada'} · ${o.items.map(([id,q])=>q+'× '+esc(P(id).n)).join(', ')}</div></div>`).join('')||'<p class="muted">Nenhum pedido ainda.</p>';
+}
+
+function renderPainel(){
+  const open=S.orders.filter(o=>o.st<3);
+  const k=[['Pedidos em aberto',open.length],['A receber de oficinas',brl(S.partners.reduce((a,p)=>a+p.used,0))],['Parceiros ativos',S.partners.filter(p=>p.ok).length],['Peças com estoque baixo',S.prods.filter(p=>p.s<=3).length]];
+  $('kpis').innerHTML=k.map(([l,v])=>`<div class="card kpi"><b>${v}</b><span class="muted">${l}</span></div>`).join('');
+  $('adm-orders').innerHTML=[...S.orders].sort((a,b)=>a.st-b.st||b.id-a.id).map(o=>`<div class="order">
+    <div class="row"><b>#${o.id} · ${esc(partner(o.pid).n)}</b><span class="pill p${o.st}">${ST[o.st]}</span></div>
+    <div class="muted">${o.items.map(([id,q])=>q+'× '+esc(P(id).n)).join(', ')} · ${brl(o.tot)} · ${o.ent==='entrega'?'Entrega':'Retirada'}</div>
+    ${o.st<3?`<button class="btn-or" style="margin-top:8px" data-adv="${o.id}">Marcar como “${ST[o.st+1]}”</button>`:''}
+  </div>`).join('');
+  $('partners').innerHTML=S.partners.map(p=>`<div class="order">
+    <div class="row"><b>${esc(p.n)}</b>${p.ok?`<span class="pill p3">${p.t}</span>`:'<span class="pill p0">Aguardando aprovação</span>'}</div>
+    ${p.ok?`<div class="bar"><i style="width:${p.lim?Math.min(100,p.used/p.lim*100):0}%"></i></div>
+      <div class="row muted"><span>Usado ${brl(p.used)} de ${brl(p.lim)}</span>
+      <select data-tier="${p.id}" aria-label="Nível de ${esc(p.n)}" style="min-height:40px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)">${Object.keys(tiers).map(t=>`<option ${t===p.t?'selected':''}>${t}</option>`).join('')}</select></div>`
+      :`<button class="btn-bl" style="margin-top:8px" data-approve="${p.id}">Aprovar com limite de R$ 1.500</button>`}
+  </div>`).join('');
+  document.querySelector('#adm-prods tbody').innerHTML=S.prods.map(p=>`<tr>
+    <td><b>${esc(p.n)}</b><br><span class="muted">${esc(p.id)}</span></td>
+    <td><input type="number" min="0" step="0.01" id="pr-${esc(p.id)}" data-price="${esc(p.id)}" value="${p.p}" aria-label="Preço de ${esc(p.n)}"></td>
+    <td><input type="number" min="0" step="1" id="st-${esc(p.id)}" data-stock="${esc(p.id)}" value="${p.s}" aria-label="Estoque de ${esc(p.n)}"></td>
+    <td><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" style="width:22px;height:22px" data-promo="${esc(p.id)}" ${p.promo?'checked':''}> −5%</label></td>
+  </tr>`).join('');
+}
+
+function render(){
+  $('parceiro').hidden=S.view!=='parceiro';$('painel').hidden=S.view!=='painel';
+  $('v-parceiro').setAttribute('aria-pressed',S.view==='parceiro');$('v-painel').setAttribute('aria-pressed',S.view==='painel');
+  S.view==='parceiro'?renderParceiro():renderPainel();
+}
+
+function sendOrder(){
+  const items=Object.entries(S.cart);
+  if(!items.length){S.msg=['bad','Adicione pelo menos uma peça.'];return}
+  const me=partner(S.me),tot=total(items,S.me);
+  // validação no "servidor": limite de crédito e estoque, tudo-ou-nada (transação atômica no sistema real)
+  if(tot>me.lim-me.used){S.msg=['bad',`Limite insuficiente: faltam ${brl(tot-(me.lim-me.used))}. Fale com o Kiko.`];return}
+  const short=items.find(([id,q])=>P(id).s<q);
+  if(short){S.msg=['bad',`Só temos ${P(short[0]).s} de ${P(short[0]).n}. Ajuste a quantidade.`];return}
+  items.forEach(([id,q])=>P(id).s-=q);
+  me.used+=tot;
+  S.orders.push({id:S.next++,pid:S.me,items,tot,st:0,ent:$('entrega').value});
+  S.cart={};S.msg=['ok','Pedido enviado! O Kiko já recebeu no painel e no WhatsApp.'];
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='v-parceiro'){S.view='parceiro';location.hash='parceiro'}
+  else if(b.id==='v-painel'){S.view='painel';location.hash='painel'}
+  else if(d.add){S.cart[d.add]=(S.cart[d.add]||0)+1;S.msg=null}
+  else if(d.inc){S.cart[d.inc]++}
+  else if(d.dec){if(--S.cart[d.dec]<=0)delete S.cart[d.dec]}
+  else if(b.id==='send'){sendOrder()}
+  else if(b.id==='repeat'){const last=S.orders.filter(o=>o.pid===S.me).sort((a,b)=>b.id-a.id)[0];if(last){S.cart=Object.fromEntries(last.items);S.msg=['ok',`Itens do pedido #${last.id} no carrinho.`]}}
+  else if(d.adv){const o=S.orders.find(x=>x.id==d.adv);if(o&&o.st<3)o.st++}
+  else if(d.approve){Object.assign(partner(d.approve),{ok:true,lim:1500,t:'Bronze'})}
+  else return;
+  render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.price){const v=parseFloat(t.value);if(v>=0)P(d.price).p=v}
+  else if(d.stock){const v=parseInt(t.value,10);if(v>=0)P(d.stock).s=v}
+  else if(d.promo){P(d.promo).promo=t.checked}
+  else if(d.tier){partner(d.tier).t=t.value}
+  else if(t.id==='car'){S.car=t.value}
+  else return;
+  render();
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;renderParceiro()});
+$('car').innerHTML='<option value="">Todas as montadoras</option>'+['Chevrolet','Fiat','Hyundai','Volkswagen'].map(c=>`<option>${c}</option>`).join('');
+
+function fromHash(){const h=location.hash.slice(1);if(h==='painel'||h==='parceiro'){S.view=h;render()}}
+addEventListener('hashchange',fromHash);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
+const start=d=>{if(d&&d.prods)Object.assign(S,d);if(['painel','parceiro'].includes(location.hash.slice(1)))S.view=location.hash.slice(1);$('q').value=S.q;$('car').value=S.car;render()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
